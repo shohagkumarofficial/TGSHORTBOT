@@ -255,34 +255,71 @@ _PRIVACY_PAGE_TEMPLATE = """<!doctype html>
 <html lang="bn">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Privacy Policy & Terms — TGSHORTBOT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{{
-    --bg:#12141c; --panel:#1e2230; --hairline:#2b3040;
-    --brass:#d9a441; --text:#f1ede4; --text-dim:#9aa0b4;
+    --bg-canvas:#0b0d1c; --bg-deep:#070914; --bg-fallback:rgba(23,28,54,.94);
+    --glass-bg:rgba(255,255,255,.10); --glass-border:rgba(255,255,255,.20);
+    --grad-brand:linear-gradient(135deg,#8b5cf6 0%,#06b6d4 100%);
+    --text:#ffffff; --text-dim:rgba(255,255,255,.72);
   }}
   *{{box-sizing:border-box;}}
-  html,body{{margin:0;padding:0;background:var(--bg);color:var(--text);
-    font-family:Inter,system-ui,sans-serif;}}
-  .wrap{{max-width:640px;margin:0 auto;padding:40px 20px 60px;}}
-  .eyebrow{{font-size:11px;letter-spacing:.18em;text-transform:uppercase;
-    color:var(--text-dim);margin-bottom:8px;}}
-  h1{{font-size:22px;margin:0 0 24px;}}
-  .card{{background:var(--panel);border:1px solid var(--hairline);
-    border-radius:14px;padding:22px 20px;white-space:pre-wrap;
-    word-wrap:break-word;line-height:1.7;font-size:15px;}}
-  .back{{display:inline-block;margin-top:24px;color:var(--brass);
-    text-decoration:none;font-size:14px;}}
-  .back:hover{{text-decoration:underline;}}
+  html,body{{
+    margin:0; padding:0; min-height:100%;
+    background:radial-gradient(120% 90% at 20% 0%,#17143a 0%,var(--bg-canvas) 54%,var(--bg-deep) 100%);
+    background-attachment:fixed; color:var(--text);
+    font-family:'Inter','Noto Sans Bengali',system-ui,-apple-system,sans-serif;
+    overflow-x:hidden;
+  }}
+  .aurora{{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0;}}
+  .aurora span{{position:absolute;border-radius:50%;opacity:.6;}}
+  .aurora .a1{{width:340px;height:340px;top:-110px;left:-110px;background:radial-gradient(circle,rgba(124,58,237,.85),transparent 70%);}}
+  .aurora .a2{{width:320px;height:320px;top:30%;right:-110px;background:radial-gradient(circle,rgba(6,182,212,.78),transparent 70%);}}
+  .aurora .a3{{width:320px;height:320px;bottom:-90px;left:-90px;background:radial-gradient(circle,rgba(236,72,153,.72),transparent 70%);}}
+  .wrap{{position:relative;z-index:1;max-width:620px;margin:0 auto;padding:40px 18px 56px;}}
+  .eyebrow{{
+    display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:600;
+    letter-spacing:.14em;text-transform:uppercase;color:#67e8f9;margin-bottom:10px;
+  }}
+  .mark{{
+    width:24px;height:24px;border-radius:8px;background:var(--grad-brand);
+    display:inline-flex;align-items:center;justify-content:center;
+    font-weight:800;font-size:12px;color:#fff;letter-spacing:0;
+  }}
+  h1{{font-size:24px;font-weight:700;letter-spacing:-.02em;margin:0 0 20px;}}
+  .card{{
+    background:var(--glass-bg);border:1px solid var(--glass-border);
+    border-radius:22px;padding:24px 20px;white-space:pre-wrap;
+    word-wrap:break-word;line-height:1.72;font-size:14.5px;color:rgba(255,255,255,.92);
+    -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.26),0 18px 42px -14px rgba(4,6,22,.65);
+  }}
+  .back{{
+    display:inline-flex;align-items:center;gap:8px;margin-top:22px;
+    padding:12px 22px;border-radius:999px;background:var(--grad-brand);
+    color:#fff;text-decoration:none;font-size:14px;font-weight:600;
+    border:1px solid rgba(255,255,255,.26);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 10px 24px -6px rgba(139,92,246,.52);
+  }}
+  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){{
+    .card{{background:var(--bg-fallback);}}
+  }}
 </style>
 </head>
 <body>
+  <div class="aurora" aria-hidden="true"><span class="a1"></span><span class="a2"></span><span class="a3"></span></div>
   <div class="wrap">
-    <div class="eyebrow">TGSHORTBOT</div>
+    <div class="eyebrow"><span class="mark">T</span> TGSHORTBOT</div>
     <h1>Privacy Policy &amp; Terms</h1>
     <div class="card">{policy_text}</div>
-    <a class="back" href="https://t.me/{bot_username}">← Open in Telegram</a>
+    <a class="back" href="https://t.me/{bot_username}">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+      Open in Telegram
+    </a>
   </div>
 </body>
 </html>
