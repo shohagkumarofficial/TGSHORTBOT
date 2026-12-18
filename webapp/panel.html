@@ -631,7 +631,7 @@
     text-align: center;
     padding: 36px 24px 32px;
     max-width: 356px;
-    margin: 44px auto 0;
+    margin: max(48px, 14vh) auto 0;
     background: linear-gradient(160deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.07) 100%);
     border: 1px solid var(--glass-border-strong);
     border-radius: 30px;
@@ -883,6 +883,7 @@
   }
   .modal-backdrop.open .modal-box{ transform: translateY(0) scale(1); }
   .modal-box h3{ margin: 0 0 8px; font-size: 16.5px; font-weight: 700; display: flex; align-items: center; gap: 7px; }
+  .modal-box [style*="text-align:center"] h3{ justify-content: center; }
   .balance-diff{
     display: flex; align-items: center; justify-content: center; gap: 10px;
     font-family: var(--display); font-size: 20px; font-weight: 700;
@@ -1485,7 +1486,7 @@
           x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" rx="1.5"
           fill="${d.capped_views > 0 ? "var(--red)" : "var(--hairline)"}" opacity="${d.capped_views > 0 ? "0.88" : "0.6"}"
           style="cursor:pointer;">
-        </rect>${showLabel ? `<text x="${(x + barW / 2).toFixed(1)}" y="${H - 4}" font-size="8" fill="var(--text-faint)" text-anchor="middle">${esc(shortLabel)}</text>` : ""}`;
+        </rect>${showLabel ? `<text x="${i === 0 ? padL : i === n - 1 ? W - padR : (x + barW / 2).toFixed(1)}" y="${H - 4}" font-size="8" fill="var(--text-faint)" text-anchor="${i === 0 ? "start" : i === n - 1 ? "end" : "middle"}">${esc(shortLabel)}</text>` : ""}`;
     }).join("");
     return `<div class="chart-wrap" id="${chartId}_wrap">
         <div class="chart-tooltip" id="${chartId}_tip"></div>
@@ -1518,7 +1519,7 @@
       return `<rect class="chart-dot" data-date="${esc(d.date)}" data-label="${esc(fmt(d.amount))}"
           x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" rx="1.5"
           fill="${color}" opacity="${d.amount > 0 ? "0.88" : "0.35"}" style="cursor:pointer;">
-        </rect>${showLabel ? `<text x="${(x + barW / 2).toFixed(1)}" y="${H - 4}" font-size="8" fill="var(--text-faint)" text-anchor="middle">${esc(shortLabel)}</text>` : ""}`;
+        </rect>${showLabel ? `<text x="${i === 0 ? padL : i === n - 1 ? W - padR : (x + barW / 2).toFixed(1)}" y="${H - 4}" font-size="8" fill="var(--text-faint)" text-anchor="${i === 0 ? "start" : i === n - 1 ? "end" : "middle"}">${esc(shortLabel)}</text>` : ""}`;
     }).join("");
     return `<div class="chart-wrap" id="${chartId}_wrap">
         <div class="chart-tooltip" id="${chartId}_tip"></div>
@@ -1564,7 +1565,7 @@
       const showLabel = i === 0 || i === n - 1 || i === Math.floor(n / 2);
       if (!showLabel) return "";
       const shortLabel = (d.date || "").slice(5).replace("-", "/");
-      return `<text x="${points[i][0].toFixed(1)}" y="${H - 4}" font-size="8" fill="var(--text-faint)" text-anchor="middle">${esc(shortLabel)}</text>`;
+      return `<text x="${points[i][0].toFixed(1)}" y="${H - 4}" font-size="8" fill="var(--text-faint)" text-anchor="${i === 0 ? "start" : i === n - 1 ? "end" : "middle"}">${esc(shortLabel)}</text>`;
     }).join("");
     const dots = points.map((p, i) => {
       const val = trend[i][valueKey] || 0;
@@ -1675,7 +1676,7 @@
       const showLabel = i === 0 || i === n - 1 || i === Math.floor(n / 2);
       if (!showLabel) return "";
       const shortLabel = (d.date || "").slice(5).replace("-", "/");
-      return `<text x="${(padL + i * stepX).toFixed(1)}" y="${H - 4}" font-size="8" fill="var(--text-faint)" text-anchor="middle">${esc(shortLabel)}</text>`;
+      return `<text x="${(padL + i * stepX).toFixed(1)}" y="${H - 4}" font-size="8" fill="var(--text-faint)" text-anchor="${i === 0 ? "start" : i === n - 1 ? "end" : "middle"}">${esc(shortLabel)}</text>`;
     }).join("");
 
     const dots = trend.map((d, i) => {
