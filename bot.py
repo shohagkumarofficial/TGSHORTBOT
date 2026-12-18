@@ -135,10 +135,10 @@ async def set_bot_commands(bot: Bot) -> None:
 
 
 ROLE_LABELS = {
-    Role.OWNER: "👑 ওনার",
-    Role.ADMIN: "🛡️ অ্যাডমিন",
-    Role.SUB_ADMIN: "⭐ সাব অ্যাডমিন",
-    Role.VIEWER: "👁️ ভিউয়ার",
+    Role.OWNER: "ওনার (Owner)",
+    Role.ADMIN: "অ্যাডমিন (Admin)",
+    Role.SUB_ADMIN: "সাব অ্যাডমিন (Sub Admin)",
+    Role.VIEWER: "ভিউয়ার (Viewer)",
 }
 
 
@@ -150,16 +150,18 @@ def _welcome_text(admin) -> str:
     label = _role_label(admin.role)
     if admin.role == Role.VIEWER:
         return (
-            f"স্বাগতম! আপনি এখন <b>{label}</b>। 👋\n\n"
-            "<b>TGSHORTBOT</b>-এ লিংক শর্ট করে আয় করা শুরু করতে প্রথমে একটি "
-            "<b>Traffic Source</b> (আপনার চ্যানেল/গ্রুপ/প্রোফাইল) যোগ করুন — "
-            "এটি করার সাথে সাথেই আপনি স্বয়ংক্রিয়ভাবে <b>⭐ সাব অ্যাডমিন</b> হয়ে যাবেন এবং লিংক তৈরি করতে পারবেন।\n\n"
-            "📡 ট্রাফিক সোর্স বাটনে চাপ দিয়ে এখনই শুরু করুন:"
+            "<b>TGSHORTBOT-এ স্বাগতম</b>\n"
+            f"<b>বর্তমান রোল:</b> {label}\n\n"
+            "লিংক শর্ট করে আয় শুরু করতে প্রথমে একটি <b>Traffic Source</b> (আপনার চ্যানেল, গ্রুপ বা প্রোফাইল) যোগ করুন।\n"
+            "• সোর্স যোগ করলেই আপনি স্বয়ংক্রিয়ভাবে <b>সাব অ্যাডমিন</b> হয়ে যাবেন\n"
+            "• এরপর থেকেই শর্ট লিংক তৈরি করে প্রতিটি ভিউ থেকে আয় করতে পারবেন\n\n"
+            "শুরু করতে নিচের <b>ট্রাফিক সোর্স</b> বাটনে ট্যাপ করুন।"
         )
     return (
-        f"স্বাগতম, {label}! 👋\n\n"
-        "<b>TGSHORTBOT</b> দিয়ে লিংক শর্ট করুন, শেয়ার করুন, আর প্রতিটি ভিউ থেকে আয় করুন।\n\n"
-        "নিচের বাটন থেকে যেকোনো অপশনে ট্যাপ করুন:"
+        "<b>TGSHORTBOT-এ স্বাগতম</b>\n"
+        f"<b>বর্তমান রোল:</b> {label}\n\n"
+        "লিংক শর্ট করুন, আপনার চ্যানেল বা গ্রুপে শেয়ার করুন এবং প্রতিটি যাচাইকৃত ভিউ থেকে আয় করুন।\n\n"
+        "নিচের মেনু থেকে আপনার প্রয়োজনীয় অপশন বেছে নিন:"
     )
 
 
@@ -186,8 +188,8 @@ def _policy_keyboard(resume_code: str | None) -> InlineKeyboardMarkup:
     return InlineKeyboardMarkup(
         inline_keyboard=[
             [
-                InlineKeyboardButton(text="✅ Accept", callback_data=f"{POLICY_ACCEPT_PREFIX}{token}"),
-                InlineKeyboardButton(text="❌ Reject", callback_data=f"{POLICY_REJECT_PREFIX}{token}"),
+                InlineKeyboardButton(text="গ্রহণ করুন (Accept)", callback_data=f"{POLICY_ACCEPT_PREFIX}{token}"),
+                InlineKeyboardButton(text="প্রত্যাখ্যান করুন (Reject)", callback_data=f"{POLICY_REJECT_PREFIX}{token}"),
             ]
         ]
     )
@@ -200,7 +202,7 @@ async def _prompt_policy(event: Message | CallbackQuery, policy, resume_code: st
     on that link's ad-unlock button after tapping Accept, instead of losing
     that context and landing on the generic main menu.
     """
-    text = f"📜 <b>নিয়মাবলী ও শর্তাবলী</b>\n\n{policy.text}"
+    text = f"<b>নিয়মাবলী ও শর্তাবলী</b>\n\n{policy.text}\n\nচালিয়ে যেতে নিচের বাটনে ট্যাপ করুন:"
     kb = _policy_keyboard(resume_code)
     if isinstance(event, CallbackQuery):
         await event.answer("অনুগ্রহ করে আগে নিয়মাবলী গ্রহণ করুন।", show_alert=True)
@@ -253,12 +255,12 @@ class PolicyGateMiddleware(BaseMiddleware):
 # Labels for the persistent bottom keyboard — every command is a tap away
 # instead of something the user has to remember and type out.
 MAIN_MENU_LABELS = {
-    "newlink": "🔗 নতুন লিংক",
-    "trafficsource": "📡 ট্রাফিক সোর্স",
-    "mybalance": "💰 ব্যালেন্স",
-    "withdraw": "💸 উইথড্র",
-    "privacy": "🔒 প্রাইভেসি পলিসি",
-    "help": "❓ সাহায্য",
+    "newlink": "নতুন লিংক",
+    "trafficsource": "ট্রাফিক সোর্স",
+    "mybalance": "ব্যালেন্স",
+    "withdraw": "উইথড্র",
+    "privacy": "প্রাইভেসি পলিসি",
+    "help": "সাহায্য",
 }
 
 
@@ -305,22 +307,23 @@ def _traffic_source_menu(admin) -> tuple[str, InlineKeyboardMarkup]:
     """
     rows: list[list[InlineKeyboardButton]] = []
     if admin.traffic_sources:
-        lines = ["📡 <b>আপনার ট্রাফিক সোর্সসমূহ</b>\n"]
+        lines = ["<b>আপনার ট্রাফিক সোর্সসমূহ</b>\n"]
         for i, s in enumerate(admin.traffic_sources, start=1):
-            lines.append(f"{i}. <b>{s.platform}</b> — {s.url}")
+            lines.append(f"{i}. <b>{s.platform}</b>\n    {s.url}")
             rows.append(
                 [
-                    InlineKeyboardButton(text=f"✏️ {i} এডিট", callback_data=f"ts_edit:{s.id}"),
-                    InlineKeyboardButton(text=f"🗑 {i} মুছুন", callback_data=f"ts_del:{s.id}"),
+                    InlineKeyboardButton(text=f"এডিট #{i}", callback_data=f"ts_edit:{s.id}"),
+                    InlineKeyboardButton(text=f"মুছুন #{i}", callback_data=f"ts_del:{s.id}"),
                 ]
             )
         text = "\n".join(lines)
     else:
         text = (
-            "📡 <b>ট্রাফিক সোর্স</b>\n\nএখনো কোনো ট্রাফিক সোর্স যোগ করা হয়নি।\n"
-            "লিংক তৈরির আগে অন্তত একটি সোর্স যোগ করতে হবে।"
+            "<b>ট্রাফিক সোর্স</b>\n\n"
+            "এখনো কোনো ট্রাফিক সোর্স যোগ করা হয়নি।\n"
+            "লিংক তৈরির আগে অন্তত একটি সোর্স যোগ করুন।"
         )
-    rows.append([InlineKeyboardButton(text="➕ নতুন সোর্স যোগ করুন", callback_data="ts_add")])
+    rows.append([InlineKeyboardButton(text="+ নতুন সোর্স যোগ করুন", callback_data="ts_add")])
     return text, InlineKeyboardMarkup(inline_keyboard=rows)
 
 
@@ -336,20 +339,20 @@ async def notify_owner_of_withdrawal(bot: Bot, settings, admin, req) -> None:
             f'• {s.platform}: <a href="{s.url}">{s.url}</a>' for s in admin.traffic_sources
         )
     else:
-        ts_line = "সেট করা নেই"
+        ts_line = " সেট করা নেই"
     method_label = "bKash" if req.method.value == "bkash" else "Nagad"
 
     text = (
-        "🔔 <b>নতুন উইথড্র রিকোয়েস্ট</b>\n\n"
-        f"Admin: {who}\n"
-        f"পরিমাণ: <b>{req.amount:.2f}</b>\n"
-        f"পদ্ধতি: {method_label}\n"
-        f"অ্যাকাউন্ট: <code>{req.account_number}</code>\n"
-        f"Traffic Source: {ts_line}"
+        "<b>নতুন উইথড্র রিকোয়েস্ট</b>\n\n"
+        f"<b>Admin:</b> {who}\n"
+        f"<b>পরিমাণ:</b> ৳{req.amount:.2f}\n"
+        f"<b>পদ্ধতি:</b> {method_label}\n"
+        f"<b>অ্যাকাউন্ট:</b> <code>{req.account_number}</code>\n"
+        f"<b>Traffic Source:</b>{ts_line}"
     )
     panel_url = f"{settings.WEBAPP_BASE_URL}/panel"
     kb = InlineKeyboardMarkup(
-        inline_keyboard=[[InlineKeyboardButton(text="📊 প্যানেলে রিভিউ করুন", web_app=WebAppInfo(url=panel_url))]]
+        inline_keyboard=[[InlineKeyboardButton(text="প্যানেলে রিভিউ করুন", web_app=WebAppInfo(url=panel_url))]]
     )
     try:
         await bot.send_message(settings.OWNER_TELEGRAM_ID, text, reply_markup=kb)
@@ -365,18 +368,18 @@ async def notify_admin_of_withdrawal_resolution(bot: Bot, settings, admin, req) 
     method_label = "bKash" if req.method.value == "bkash" else "Nagad"
     if req.status == WithdrawStatus.PAID:
         text = (
-            "✅ <b>আপনার টাকা পাঠানো হয়েছে</b>\n\n"
-            f"পরিমাণ: <b>{req.amount:.2f}</b>\n"
-            f"পদ্ধতি: {method_label}\n"
-            f"অ্যাকাউন্ট: <code>{req.account_number}</code>\n\n"
+            "<b>পেমেন্ট সম্পন্ন হয়েছে</b>\n\n"
+            f"<b>পরিমাণ:</b> ৳{req.amount:.2f}\n"
+            f"<b>পদ্ধতি:</b> {method_label}\n"
+            f"<b>অ্যাকাউন্ট:</b> <code>{req.account_number}</code>\n\n"
             f"আপনার {method_label} অ্যাকাউন্টে পেমেন্টটি চেক করুন।"
         )
     else:
-        reason_line = f"\nকারণ: {req.reject_reason}" if req.reject_reason else ""
+        reason_line = f"\n<b>কারণ:</b> {req.reject_reason}" if req.reject_reason else ""
         text = (
-            "❌ <b>আপনার উইথড্র রিকোয়েস্টটি প্রত্যাখ্যান করা হয়েছে</b>\n\n"
-            f"পরিমাণ: <b>{req.amount:.2f}</b>\n"
-            f"পদ্ধতি: {method_label}{reason_line}\n\n"
+            "<b>উইথড্র রিকোয়েস্ট প্রত্যাখ্যাত হয়েছে</b>\n\n"
+            f"<b>পরিমাণ:</b> ৳{req.amount:.2f}\n"
+            f"<b>পদ্ধতি:</b> {method_label}{reason_line}\n\n"
             "বিস্তারিত জানতে Owner-এর সাথে যোগাযোগ করুন।"
         )
     try:
@@ -422,12 +425,12 @@ def payout_announcement_text(admin, req, profile_name: str | None = None) -> str
     when = paid_at.astimezone(STATS_TZ).strftime("%d %b %Y, %I:%M %p")
     ref = str(req.request_id)[-6:].upper()
     return (
-        "✅ <b>পেমেন্ট সম্পন্ন</b>\n\n"
-        f"👤 Admin: <b>{name}</b>\n"
-        f"💰 পরিমাণ: <b>৳{req.amount:.2f}</b>\n"
-        f"🏦 পদ্ধতি: {method_label}\n"
-        f"🕒 সময়: {when}\n"
-        f"🧾 রেফারেন্স: <code>#{ref}</code>"
+        "<b>পেমেন্ট সম্পন্ন</b>\n\n"
+        f"<b>Admin:</b> {name}\n"
+        f"<b>পরিমাণ:</b> ৳{req.amount:.2f}\n"
+        f"<b>পদ্ধতি:</b> {method_label}\n"
+        f"<b>সময়:</b> {when}\n"
+        f"<b>রেফারেন্স:</b> <code>#{ref}</code>"
     )
 
 
@@ -484,16 +487,16 @@ async def notify_owner_of_admin_request(bot: Bot, settings, admin, note: str | N
     stats_line = ""
     if stats:
         stats_line = (
-            f"\nমোট লিংক: <b>{stats.get('total_links', 0)}</b> · "
-            f"মোট ভিউ: <b>{stats.get('total_views', 0)}</b> · "
-            f"লাইফটাইম আয়: <b>{stats.get('lifetime_income', 0):.2f}</b>"
+            f"\n<b>মোট লিংক:</b> {stats.get('total_links', 0)} · "
+            f"<b>মোট ভিউ:</b> {stats.get('total_views', 0)} · "
+            f"<b>লাইফটাইম আয়:</b> ৳{stats.get('lifetime_income', 0):.2f}"
         )
-    note_line = f"\n\nবার্তা: {note}" if note else ""
+    note_line = f"\n\n<b>বার্তা:</b> {note}" if note else ""
     text = (
-        "🆙 <b>নতুন Admin রিকোয়েস্ট</b>\n\n"
-        f"সাব অ্যাডমিন: {who} (<code>{admin.telegram_id}</code>)\n"
-        f"সদস্য হয়েছেন: {admin.created_at[:10]}\n"
-        f"Traffic Source:{ts_line}"
+        "<b>নতুন Admin রিকোয়েস্ট</b>\n\n"
+        f"<b>সাব অ্যাডমিন:</b> {who} (<code>{admin.telegram_id}</code>)\n"
+        f"<b>সদস্য হয়েছেন:</b> {admin.created_at[:10]}\n"
+        f"<b>Traffic Source:</b>{ts_line}"
         f"{stats_line}"
         f"{note_line}"
     )
@@ -501,10 +504,10 @@ async def notify_owner_of_admin_request(bot: Bot, settings, admin, note: str | N
     kb = InlineKeyboardMarkup(
         inline_keyboard=[
             [
-                InlineKeyboardButton(text="✅ গ্রহণ করুন", callback_data=f"{ADMIN_REQUEST_APPROVE_PREFIX}{admin.telegram_id}"),
-                InlineKeyboardButton(text="❌ প্রত্যাখ্যান করুন", callback_data=f"{ADMIN_REQUEST_REJECT_PREFIX}{admin.telegram_id}"),
+                InlineKeyboardButton(text="গ্রহণ করুন", callback_data=f"{ADMIN_REQUEST_APPROVE_PREFIX}{admin.telegram_id}"),
+                InlineKeyboardButton(text="প্রত্যাখ্যান করুন", callback_data=f"{ADMIN_REQUEST_REJECT_PREFIX}{admin.telegram_id}"),
             ],
-            [InlineKeyboardButton(text="📊 প্যানেলে দেখুন", web_app=WebAppInfo(url=panel_url))],
+            [InlineKeyboardButton(text="প্যানেলে দেখুন", web_app=WebAppInfo(url=panel_url))],
         ]
     )
     try:
@@ -518,15 +521,15 @@ async def notify_sub_admin_of_admin_request_resolution(bot: Bot, admin, approved
     rejects their Admin request."""
     if approved:
         text = (
-            f"🎉 <b>অভিনন্দন! আপনি এখন {_role_label(Role.ADMIN)}!</b>\n\n"
-            "আপনার Admin রিকোয়েস্ট গ্রহণ করা হয়েছে। এখন থেকে আপনার নতুন ক্ষমতা কার্যকর।"
+            "<b>অভিনন্দন — Admin রোল অনুমোদিত হয়েছে</b>\n\n"
+            f"আপনি এখন <b>{_role_label(Role.ADMIN)}</b>। আপনার নতুন সুবিধাগুলো এখন থেকেই কার্যকর।"
         )
     else:
-        reason_line = f"\nকারণ: {reason}" if reason else ""
+        reason_line = f"\n<b>কারণ:</b> {reason}" if reason else ""
         text = (
-            "❌ <b>আপনার Admin রিকোয়েস্টটি প্রত্যাখ্যান করা হয়েছে</b>\n"
+            "<b>Admin রিকোয়েস্ট প্রত্যাখ্যাত হয়েছে</b>"
             f"{reason_line}\n\n"
-            "আরও শক্তিশালী ট্রাফিক সোর্স ও নিয়মিত কাজের মাধ্যমে যোগ্যতা অর্জন করে আবার /requestadmin দিয়ে আবেদন করতে পারবেন।"
+            "নিয়মিত কাজ ও শক্তিশালী ট্রাফিক সোর্সসহ পরে আবার /requestadmin দিয়ে আবেদন করতে পারবেন।"
         )
     try:
         await bot.send_message(admin.telegram_id, text)
@@ -537,9 +540,15 @@ async def notify_sub_admin_of_admin_request_resolution(bot: Bot, admin, approved
 async def notify_sub_admin_of_cpm_change(bot: Bot, admin, cpm: float | None) -> None:
     """Owner-only per-Sub-Admin CPM override changed from the panel."""
     if cpm is None:
-        text = "ℹ️ আপনার জন্য নির্ধারিত আলাদা CPM রেট সরিয়ে ফেলা হয়েছে — এখন থেকে প্ল্যাটফর্মের সাধারণ CPM প্রযোজ্য হবে।"
+        text = (
+            "<b>CPM রেট আপডেট</b>\n\n"
+            "আপনার আলাদা CPM রেট সরিয়ে ফেলা হয়েছে — এখন থেকে প্ল্যাটফর্মের সাধারণ CPM প্রযোজ্য হবে।"
+        )
     else:
-        text = f"ℹ️ Owner আপনার জন্য একটি আলাদা CPM রেট নির্ধারণ করেছেন: <b>{cpm:.4f}</b> প্রতি ভিউ।"
+        text = (
+            "<b>CPM রেট আপডেট</b>\n\n"
+            f"Owner আপনার জন্য আলাদা CPM রেট নির্ধারণ করেছেন: <b>৳{cpm * 1000:.2f}</b> / ১,০০০ ভিউ।"
+        )
     try:
         await bot.send_message(admin.telegram_id, text)
     except Exception:
@@ -552,13 +561,14 @@ async def notify_admin_of_ad_count_change(bot: Bot, admin, ad_count: int | None)
     like the CPM one is."""
     if ad_count is None:
         text = (
-            "ℹ️ আপনার জন্য নির্ধারিত আলাদা বিজ্ঞাপন সংখ্যা সরিয়ে ফেলা হয়েছে — এখন থেকে প্ল্যাটফর্মের "
-            "সাধারণ বিজ্ঞাপন সংখ্যা প্রযোজ্য হবে।"
+            "<b>বিজ্ঞাপন সংখ্যা আপডেট</b>\n\n"
+            "আপনার আলাদা বিজ্ঞাপন সংখ্যা সরিয়ে ফেলা হয়েছে — এখন থেকে প্ল্যাটফর্মের সাধারণ সংখ্যা প্রযোজ্য হবে।"
         )
     else:
         text = (
-            f"ℹ️ Owner আপনার সব লিংকের জন্য বিজ্ঞাপন সংখ্যা নির্ধারণ করেছেন: <b>{ad_count}টি</b>। "
-            "এটি এখন থেকে আপনার সব লিংকে (নতুন ও আগের) সাথে সাথে প্রযোজ্য হবে।"
+            "<b>বিজ্ঞাপন সংখ্যা আপডেট</b>\n\n"
+            f"Owner আপনার সব লিংকের জন্য বিজ্ঞাপন সংখ্যা নির্ধারণ করেছেন: <b>{ad_count}টি</b>।\n"
+            "এটি আপনার নতুন ও আগের সব লিংকে সাথে সাথেই প্রযোজ্য।"
         )
     try:
         await bot.send_message(admin.telegram_id, text)
@@ -573,12 +583,15 @@ async def notify_sub_admin_of_auto_delete_change(bot: Bot, admin, months: int | 
     """
     if months:
         text = (
-            f"ℹ️ Owner আপনার লিংকের জন্য একটি অটো-ডিলেট সময়সীমা নির্ধারণ করেছেন: "
-            f"<b>{months} মাস</b>। আজ থেকে তৈরি করা নতুন লিংকগুলো {months} মাস পর স্বয়ংক্রিয়ভাবে মুছে যাবে। "
+            "<b>লিংক অটো-ডিলেট আপডেট</b>\n\n"
+            f"Owner আপনার নতুন লিংকের জন্য <b>{months} মাস</b> অটো-ডিলেট সময়সীমা নির্ধারণ করেছেন।\n"
             "আগের তৈরি করা লিংকে এটি প্রযোজ্য নয়।"
         )
     else:
-        text = "ℹ️ Owner আপনার লিংকের অটো-ডিলেট সময়সীমা বাতিল করেছেন — নতুন লিংকগুলো আর নিজে থেকে মুছে যাবে না।"
+        text = (
+            "<b>লিংক অটো-ডিলেট আপডেট</b>\n\n"
+            "Owner আপনার লিংকের অটো-ডিলেট সময়সীমা বাতিল করেছেন — নতুন লিংকগুলো আর স্বয়ংক্রিয়ভাবে মুছে যাবে না।"
+        )
     try:
         await bot.send_message(admin.telegram_id, text)
     except Exception:
@@ -642,9 +655,10 @@ def register_handlers(dp: Dispatcher, storage, settings) -> None:
         ad_count = await _effective_ad_count(storage, admin.telegram_id)
         panel_url = f"{settings.WEBAPP_BASE_URL}/panel"
         await message.answer(
-            f"✅ শর্ট লিংক তৈরি হয়েছে:\n<code>{short_url}</code>\n\n"
-            "লিংকটি আপনার Traffic Source-এ (চ্যানেল/গ্রুপ/পোস্ট) শেয়ার করুন। "
-            f"ভিউয়াররা এতে ক্লিক করলে {ad_count}টি বিজ্ঞাপন দেখাবে, তারপর গন্তব্যে পৌঁছাবে।",
+            "<b>শর্ট লিংক তৈরি হয়েছে</b>\n\n"
+            f"<code>{short_url}</code>\n\n"
+            f"• আপনার Traffic Source-এ লিংকটি শেয়ার করুন\n"
+            f"• ভিউয়াররা {ad_count}টি বিজ্ঞাপন দেখার পর গন্তব্য পেজে পৌঁছাবেন",
             reply_markup=_main_menu_keyboard(panel_url),
         )
 
@@ -706,12 +720,13 @@ def register_handlers(dp: Dispatcher, storage, settings) -> None:
         kb = InlineKeyboardMarkup(
             inline_keyboard=[
                 [InlineKeyboardButton(
-                    text=f"👉 চালিয়ে যান ({ad_count}টি বিজ্ঞাপন দেখুন)", web_app=WebAppInfo(url=view_url)
+                    text=f"লিংক খুলুন ({ad_count}টি বিজ্ঞাপন)", web_app=WebAppInfo(url=view_url)
                 )]
             ]
         )
         await message.answer(
-            f"লিংকটি খুলতে নিচের বাটনে চাপ দিন। {ad_count}টি বিজ্ঞাপন দেখা শেষ হলে আপনি স্বয়ংক্রিয়ভাবে গন্তব্য পেজে পৌঁছে যাবেন।",
+            "<b>স্পনসর-সমর্থিত লিংক</b>\n\n"
+            f"গন্তব্যে পৌঁছাতে নিচের বাটনে ট্যাপ করুন। মাত্র {ad_count}টি সংক্ষিপ্ত বিজ্ঞাপন দেখা শেষ হলেই লিংকটি স্বয়ংক্রিয়ভাবে খুলে যাবে।",
             reply_markup=kb,
         )
 
@@ -747,14 +762,14 @@ def register_handlers(dp: Dispatcher, storage, settings) -> None:
                 kb = InlineKeyboardMarkup(
                     inline_keyboard=[
                         [InlineKeyboardButton(
-                            text=f"👉 চালিয়ে যান ({ad_count}টি বিজ্ঞাপন দেখুন)",
+                            text=f"লিংক খুলুন ({ad_count}টি বিজ্ঞাপন)",
                             web_app=WebAppInfo(url=view_url),
                         )]
                     ]
                 )
                 await callback.message.answer(
-                    f"লিংকটি খুলতে নিচের বাটনে চাপ দিন। {ad_count}টি বিজ্ঞাপন দেখা শেষ হলে আপনি "
-                    "স্বয়ংক্রিয়ভাবে গন্তব্য পেজে পৌঁছে যাবেন।",
+                    "<b>স্পনসর-সমর্থিত লিংক</b>\n\n"
+                    f"গন্তব্যে পৌঁছাতে নিচের বাটনে ট্যাপ করুন। মাত্র {ad_count}টি সংক্ষিপ্ত বিজ্ঞাপন দেখা শেষ হলেই লিংকটি স্বয়ংক্রিয়ভাবে খুলে যাবে।",
                     reply_markup=kb,
                 )
                 return
@@ -807,7 +822,7 @@ def register_handlers(dp: Dispatcher, storage, settings) -> None:
                 [InlineKeyboardButton(text=label, callback_data=f"ts_newplat:{key}")]
                 for key, label in TRAFFIC_PLATFORMS
             ]
-            + [[InlineKeyboardButton(text="⬅️ ফিরে যান", callback_data="ts_menu")]]
+            + [[InlineKeyboardButton(text="ফিরে যান", callback_data="ts_menu")]]
         )
         await state.set_state(TrafficSourceStates.waiting_for_new_platform)
         if callback.message:
@@ -862,7 +877,7 @@ def register_handlers(dp: Dispatcher, storage, settings) -> None:
                 [InlineKeyboardButton(text=label, callback_data=f"ts_editplat:{key}")]
                 for key, label in TRAFFIC_PLATFORMS
             ]
-            + [[InlineKeyboardButton(text="⬅️ ফিরে যান", callback_data="ts_menu")]]
+            + [[InlineKeyboardButton(text="ফিরে যান", callback_data="ts_menu")]]
         )
         await state.set_state(TrafficSourceStates.waiting_for_edit_platform)
         if callback.message:
@@ -962,8 +977,9 @@ def register_handlers(dp: Dispatcher, storage, settings) -> None:
         cpm_setting = await storage.get_cpm_setting()
         my_cpm = admin.sub_admin_cpm if (admin.role == Role.SUB_ADMIN and admin.sub_admin_cpm is not None) else None
         lines = [
-            f"{_role_label(admin.role)}",
-            f"💰 নিশ্চিত ব্যালেন্স: <b>{admin.balance_confirmed:.2f}</b>",
+            "<b>আপনার ব্যালেন্স ও পেআউট তথ্য</b>\n",
+            f"<b>রোল:</b> {_role_label(admin.role)}",
+            f"<b>নিশ্চিত ব্যালেন্স:</b> ৳{admin.balance_confirmed:.2f}",
         ]
 
         if cpm_setting.mode == CPMMode.SCHEDULED:
@@ -979,23 +995,29 @@ def register_handlers(dp: Dispatcher, storage, settings) -> None:
             pending_views = len(
                 [v for v in storage.views.values() if v.short_code in my_codes and v.counted_status == CountedStatus.PENDING_PAYOUT]
             )
-            lines.append(f"⏳ পরবর্তী পেআউট: {h}ঘ {m}মি পরে")
-            lines.append(f"👀 এই চক্রে পেন্ডিং ভিউ: {pending_views}")
+            lines.append(f"<b>পরবর্তী পেআউট:</b> {h}ঘ {m}মি পরে")
+            lines.append(f"<b>পেন্ডিং ভিউ:</b> {pending_views}")
             if my_cpm is not None:
-                lines.append(f"ℹ️ আপনার জন্য নির্ধারিত আলাদা CPM: <b>{my_cpm:.4f}</b> (পেআউটের মুহূর্তে প্রযোজ্য হবে)।")
+                lines.append(f"\n<b>আপনার নির্ধারিত CPM:</b> ৳{my_cpm * 1000:.2f} / ১,০০০ ভিউ (পেআউটে প্রযোজ্য)।")
             else:
-                lines.append("ℹ️ পেমেন্টের চূড়ান্ত রেট পেআউটের মুহূর্তে নির্ধারিত হয়।")
+                lines.append("\nনোট: পেমেন্টের চূড়ান্ত রেট পেআউটের মুহূর্তে নির্ধারিত হয়।")
         else:
             effective = my_cpm if my_cpm is not None else cpm_setting.current_cpm
-            lines.append(f"📈 বর্তমান CPM (Real-time): {effective:.4f}" + (" (আপনার জন্য আলাদা রেট)" if my_cpm is not None else ""))
+            lines.append(
+                f"<b>বর্তমান CPM (Real-time):</b> ৳{effective * 1000:.2f} / ১,০০০ ভিউ"
+                + (" (আপনার আলাদা রেট)" if my_cpm is not None else "")
+            )
 
         if admin.role == Role.SUB_ADMIN:
             if admin.admin_request_status == AdminRequestStatus.PENDING:
-                lines.append("\n🆙 আপনার Admin রিকোয়েস্ট পর্যালোচনাধীন।")
+                lines.append("\n<b>Admin আবেদন:</b> পর্যালোচনাধীন")
             elif admin.admin_request_status == AdminRequestStatus.REJECTED:
-                lines.append(f"\n🆙 আপনার আগের Admin রিকোয়েস্ট প্রত্যাখ্যাত হয়েছে। কারণ: {admin.admin_request_reason or '—'}\nআবার আবেদন করতে /requestadmin লিখুন।")
+                lines.append(
+                    f"\n<b>Admin আবেদন:</b> প্রত্যাখ্যাত ({admin.admin_request_reason or '—'})\n"
+                    "আবার আবেদন করতে /requestadmin লিখুন।"
+                )
             else:
-                lines.append("\n🆙 যোগ্যতা অর্জন করলে /requestadmin দিয়ে Admin হওয়ার আবেদন করতে পারেন।")
+                lines.append("\nযোগ্যতা অর্জন করলে /requestadmin দিয়ে Admin হওয়ার আবেদন করতে পারেন।")
 
         await message.answer("\n".join(lines))
 
@@ -1009,7 +1031,8 @@ def register_handlers(dp: Dispatcher, storage, settings) -> None:
         cpm_setting = await storage.get_cpm_setting()
         if cpm_setting.withdrawals_paused:
             await message.answer(
-                "⏸ " + (cpm_setting.withdrawals_paused_message or "Owner এখন উইথড্র সিস্টেম সাময়িকভাবে বন্ধ রেখেছেন। একটু পরে আবার চেষ্টা করুন।")
+                "<b>উইথড্র সাময়িকভাবে বন্ধ</b>\n\n"
+                + (cpm_setting.withdrawals_paused_message or "Owner এখন উইথড্র সিস্টেম সাময়িকভাবে বন্ধ রেখেছেন। একটু পরে আবার চেষ্টা করুন।")
             )
             return
         if admin.balance_confirmed <= 0:
@@ -1017,8 +1040,9 @@ def register_handlers(dp: Dispatcher, storage, settings) -> None:
             return
         if admin.balance_confirmed < cpm_setting.min_withdraw_amount:
             await message.answer(
-                f"সর্বনিম্ন উইথড্র পরিমাণ <b>{cpm_setting.min_withdraw_amount:.2f}</b>।\n"
-                f"আপনার নিশ্চিত ব্যালেন্স ({admin.balance_confirmed:.2f}) এখনো এই সীমায় পৌঁছায়নি।"
+                "<b>সর্বনিম্ন উইথড্র সীমা পূর্ণ হয়নি</b>\n\n"
+                f"<b>সর্বনিম্ন পরিমাণ:</b> ৳{cpm_setting.min_withdraw_amount:.2f}\n"
+                f"<b>আপনার নিশ্চিত ব্যালেন্স:</b> ৳{admin.balance_confirmed:.2f}"
             )
             return
         kb = ReplyKeyboardMarkup(
@@ -1028,12 +1052,15 @@ def register_handlers(dp: Dispatcher, storage, settings) -> None:
         )
         await state.set_state(WithdrawStates.waiting_for_method)
         min_line = (
-            f"\nসর্বনিম্ন উইথড্র: {cpm_setting.min_withdraw_amount:.2f}"
+            f"\n<b>সর্বনিম্ন উইথড্র:</b> ৳{cpm_setting.min_withdraw_amount:.2f}"
             if cpm_setting.min_withdraw_amount > 0
             else ""
         )
         await message.answer(
-            f"নিশ্চিত ব্যালেন্স: {admin.balance_confirmed:.2f}{min_line}\nপদ্ধতি বেছে নিন:", reply_markup=kb
+            "<b>উইথড্র আবেদন</b>\n\n"
+            f"<b>নিশ্চিত ব্যালেন্স:</b> ৳{admin.balance_confirmed:.2f}{min_line}\n\n"
+            "পেমেন্ট পদ্ধতি বেছে নিন:",
+            reply_markup=kb,
         )
 
     @dp.message(WithdrawStates.waiting_for_method, F.text.in_({"bKash", "Nagad"}))
@@ -1100,8 +1127,10 @@ def register_handlers(dp: Dispatcher, storage, settings) -> None:
         await notify_owner_of_withdrawal(message.bot, settings, admin, req)
         panel_url = f"{settings.WEBAPP_BASE_URL}/panel"
         await message.answer(
-            f"✅ আবেদন গ্রহণ করা হয়েছে (ID: <code>{req.request_id[:8]}</code>)।\n"
-            "Owner-কে সাথে সাথে জানানো হয়েছে — তিনি যাচাই করে টাকা পাঠাবেন।",
+            "<b>উইথড্র আবেদন গৃহীত হয়েছে</b>\n\n"
+            f"<b>রেফারেন্স ID:</b> <code>{req.request_id[:8]}</code>\n"
+            f"<b>পরিমাণ:</b> ৳{amount:.2f}\n\n"
+            "Owner-কে জানানো হয়েছে — যাচাই শেষে আপনার অ্যাকাউন্টে টাকা পাঠানো হবে।",
             reply_markup=_main_menu_keyboard(panel_url),
         )
 
@@ -1219,22 +1248,25 @@ def register_handlers(dp: Dispatcher, storage, settings) -> None:
         await _ensure_admin(message.from_user.id, message.from_user.username)
         panel_url = f"{settings.WEBAPP_BASE_URL}/panel?_t={int(datetime.now(timezone.utc).timestamp())}"
         kb = InlineKeyboardMarkup(
-            inline_keyboard=[[InlineKeyboardButton(text="📊 ড্যাশবোর্ড খুলুন", web_app=WebAppInfo(url=panel_url))]]
+            inline_keyboard=[[InlineKeyboardButton(text="ড্যাশবোর্ড খুলুন", web_app=WebAppInfo(url=panel_url))]]
         )
-        await message.answer("আপনার ড্যাশবোর্ড খুলতে নিচের বাটনে চাপ দিন:", reply_markup=kb)
+        await message.answer(
+            "<b>TGSHORTBOT ড্যাশবোর্ড</b>\n\nআপনার আয়, শর্ট লিংক, অ্যানালিটিক্স ও সেটিংস দেখতে নিচের বাটনে ট্যাপ করুন:",
+            reply_markup=kb,
+        )
 
     @dp.message(Command("help"))
     async def help_cmd(message: Message) -> None:
         panel_url = f"{settings.WEBAPP_BASE_URL}/panel"
         await message.answer(
-            "নিচের বাটন থেকে যেকোনো অপশনে ট্যাপ করুন:\n\n"
-            "🔗 নতুন লিংক — নতুন শর্ট লিংক তৈরি\n"
-            "📡 ট্রাফিক সোর্স — সোর্স যোগ/এডিট/মুছুন\n"
-            "💰 ব্যালেন্স — ব্যালেন্স ও পেআউট তথ্য\n"
-            "💸 উইথড্র — টাকা তোলার আবেদন\n"
-            "🔒 প্রাইভেসি পলিসি — নিয়মাবলী ও শর্তাবলী দেখুন\n"
-            "🆙 /requestadmin — Sub Admin থেকে Admin হওয়ার আবেদন করুন\n\n"
-            "📊 পূর্ণাঙ্গ ড্যাশবোর্ড খুলতে /panel লিখুন, অথবা চ্যাট বক্সের বাম পাশের মেনু বাটন ব্যবহার করুন।",
+            "<b>কমান্ড ও মেনু গাইড</b>\n\n"
+            "• <b>নতুন লিংক</b> (/newlink) — নতুন শর্ট লিংক তৈরি করুন\n"
+            "• <b>ট্রাফিক সোর্স</b> (/trafficsource) — সোর্স যোগ, এডিট বা মুছুন\n"
+            "• <b>ব্যালেন্স</b> (/mybalance) — নিশ্চিত ব্যালেন্স ও পেআউট তথ্য\n"
+            "• <b>উইথড্র</b> (/withdraw) — bKash/Nagad-এ টাকা তোলার আবেদন\n"
+            "• <b>প্রাইভেসি পলিসি</b> (/privacy) — নিয়মাবলী ও শর্তাবলী\n"
+            "• <b>Admin আবেদন</b> (/requestadmin) — Sub Admin থেকে Admin রিকোয়েস্ট\n\n"
+            "পূর্ণাঙ্গ ড্যাশবোর্ড খুলতে /panel লিখুন অথবা নিচের মেনু বাটন ব্যবহার করুন।",
             reply_markup=_main_menu_keyboard(panel_url),
         )
 
@@ -1243,9 +1275,9 @@ def register_handlers(dp: Dispatcher, storage, settings) -> None:
         policy = await storage.get_policy_setting()
         privacy_url = f"{settings.WEBAPP_BASE_URL}/privacy"
         kb = InlineKeyboardMarkup(
-            inline_keyboard=[[InlineKeyboardButton(text="🌐 ব্রাউজারে খুলুন", url=privacy_url)]]
+            inline_keyboard=[[InlineKeyboardButton(text="ব্রাউজারে পড়ুন", url=privacy_url)]]
         )
         await message.answer(
-            f"🔒 <b>প্রাইভেসি পলিসি ও শর্তাবলী</b>\n\n{policy.text}",
+            f"<b>প্রাইভেসি পলিসি ও শর্তাবলী</b>\n\n{policy.text}",
             reply_markup=kb,
         )
